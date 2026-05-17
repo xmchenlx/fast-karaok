@@ -11,4 +11,5 @@ main { display:flex; gap:12px; padding:12px }
 .subtitle-item .text { flex:1; margin-left:8px }
 .k-token { padding:2px 6px; margin-right:4px; background:#eef; border-radius:4px; cursor:pointer }
 .k-token.active { background:#9cf }
+.k-token.dummy { background: transparent; cursor:default; opacity:0.0; width:6px; display:inline-block }
 .play-controls { margin-top:12px; background:#fff; padding:8px; border:1px solid #ddd }
