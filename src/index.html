@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' blob: data:;">
+  <title>Fast Karaoke - 打K</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Fast Karaoke - Aegisub 打K 工具</h1>
+      <div class="controls">
+        <button id="open-media">打开媒体</button>
+        <button id="open-ass">打开字幕 (.ass)</button>
+        <button id="save-ass">保存字幕</button>
+        <label><input type="checkbox" id="split-by-space" checked> 按空格分割词元</label>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <video id="video" controls style="width:100%; background:#000"></video>
+        <div id="wave-info">波形/音频占位</div>
+      </section>
+
+      <section class="right">
+        <div id="subtitle-list"></div>
+        <div class="play-controls">
+          <button id="play">播放</button>
+          <button id="mark-k">打K</button>
+          <div>当前时间: <span id="current-time">0:00.00</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', 'Microsoft Yahei', Arial; }
+body { margin:0; padding:0; background:#f3f3f3; }
+header { padding:10px 16px; background:#292b2f; color:#fff; display:flex; align-items:center; justify-content:space-between }
+header h1 { font-size:16px; margin:0 }
+.controls button { margin-right:8px }
+main { display:flex; gap:12px; padding:12px }
+.left { flex:2 }
+.right { flex:1; max-width:420px }
+#subtitle-list { background:#fff; padding:8px; height:520px; overflow:auto; border:1px solid #ddd }
+.subtitle-item { padding:6px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between }
+.subtitle-item .text { flex:1; margin-left:8px }
+.k-token { padding:2px 6px; margin-right:4px; background:#eef; border-radius:4px; cursor:pointer }
+.k-token.active { background:#9cf }
+.play-controls { margin-top:12px; background:#fff; padding:8px; border:1px solid #ddd }

@@ -1,0 +1,16 @@
+{
+  "name": "fast-karaok",
+  "version": "1.0.0",
+  "description": "Electron-based karaoke K-timing tool for Aegisub",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . fast-karaok --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "author": "chenlx",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-packager": "^17.1.1"
+  }
+}
