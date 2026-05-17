@@ -424,18 +424,37 @@ markKBtn.addEventListener('click', () => {
 	// record start time for the current token
 	ev._marks[currentTokenIndex] = currentMs
 
-	// trim marks to token length
-	ev._marks.length = Math.max(ev._marks.length, tokens.length)
+  // ensure marks array matches token count (truncate or extend as needed)
+  ev._marks.length = tokens.length
 
-	rebuildKs(ev)
+  rebuildKs(ev)
 
-	console.log('当前 marks:', ev._marks)
+  console.log('当前 marks:', ev._marks)
 
-	const nextTokenIndex = currentTokenIndex < tokens.length - 1 ? currentTokenIndex + 1 : currentTokenIndex
+  // next token index (attempt to move to next token)
+  const nextTokenIndex = currentTokenIndex + 1
 
-	renderSubtitleText(currentSubtitleIndex)
+  renderSubtitleText(currentSubtitleIndex)
 
-	selectSubtitle(currentSubtitleIndex, nextTokenIndex)
+  const autoAdvance = document.getElementById('auto-advance')?.checked
+
+  if (nextTokenIndex < tokens.length) {
+    // move to next token within the same line
+    selectSubtitle(currentSubtitleIndex, nextTokenIndex)
+  } else {
+    // reached end of this line
+    if (autoAdvance && currentSubtitleIndex + 1 < assData.events.length) {
+      const nextIdx = currentSubtitleIndex + 1
+      // initialize next line marks[0] to its Dialogue start so first token can be computed
+      assData.events[nextIdx]._marks = assData.events[nextIdx]._marks || []
+      if (assData.events[nextIdx]._marks[0] == null) assData.events[nextIdx]._marks[0] = timestampToMs(assData.events[nextIdx].fields.Start)
+      renderSubtitleText(nextIdx)
+      selectSubtitle(nextIdx, 0)
+    } else {
+      // keep selection at the last token of current line
+      selectSubtitle(currentSubtitleIndex, Math.max(0, tokens.length - 1))
+    }
+  }
 })
 
 
