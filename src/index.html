@@ -12,8 +12,11 @@
       <h1>Fast Karaoke - Aegisub 打K 工具</h1>
       <div class="controls">
         <button id="open-media">打开媒体</button>
+        <button id="test-extract">测试提取音频 (生成 wav)</button>
+  <button id="ai-k">AI 自动打K（所有行）</button>
         <button id="open-ass">打开字幕 (.ass)</button>
         <button id="save-ass">保存字幕</button>
+        <label><input type="checkbox" id="save-copy" checked> 保存时保存为副本</label>
         <label><input type="checkbox" id="split-by-space" checked> 按空格分割词元</label>
         <label><input type="checkbox" id="auto-advance" checked> 行末自动跳转下一行</label>
       </div>
@@ -36,6 +39,7 @@
     </main>
   </div>
 
-  <script src="./renderer.js"></script>
+  <script type="module" src="./renderer.js"></script>
+  <div id="app-notify" style="position:fixed;right:16px;bottom:16px;z-index:9999;max-width:320px;display:none;padding:10px;border-radius:6px;background:rgba(0,0,0,0.8);color:#fff;font-size:13px;"></div>
 </body>
 </html>

@@ -6,10 +6,15 @@ header h1 { font-size:16px; margin:0 }
 main { display:flex; gap:12px; padding:12px }
 .left { flex:2 }
 .right { flex:1; max-width:420px }
-#subtitle-list { background:#fff; padding:8px; height:520px; overflow:auto; border:1px solid #ddd }
-.subtitle-item { padding:6px; border-bottom:1px solid #eee; display:flex; align-items:center; justify-content:space-between }
-.subtitle-item .text { flex:1; margin-left:8px }
-.k-token { padding:2px 6px; margin-right:4px; background:#eef; border-radius:4px; cursor:pointer }
+#subtitle-list { background:#fff; padding:8px; height:520px; overflow:auto; border:1px solid #ddd; scroll-behavior: smooth }
+.subtitle-item { padding:8px 6px; border-bottom:1px solid #eee; display:block; min-height:56px; margin: 12px 6px; }
+.subtitle-item .meta { font-size:12px; color:#333 }
+.subtitle-item .text { margin:6px; line-height:1.0; }
+.k-token { padding:6px 10px; margin-right:6px; background:#eef; border-radius:6px; cursor:pointer; display:inline-block }
 .k-token.active { background:#9cf }
+.k-token.marked { background:#dff4df; border:1px solid #79b979; color:#173f1f }
+.k-token.marked.active { background:#9fd79f }
+.k-value { display:block; font-size:10px; color:#2f7a38; line-height:1; margin-bottom:3px; font-family:Consolas, 'Courier New', monospace }
 .k-token.dummy { background: transparent; cursor:default; opacity:0.0; width:6px; display:inline-block }
+.ass-text { margin:6px; padding:6px; background:#f7f7f7; border:1px solid #e1e1e1; color:#555; font-size:12px; line-height:1.35; word-break:break-all; font-family:Consolas, 'Courier New', monospace }
 .play-controls { margin-top:12px; background:#fff; padding:8px; border:1px solid #ddd }

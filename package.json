@@ -5,6 +5,7 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "prepare-ai": ".\\.venv\\Scripts\\python.exe scripts\\download_model.py",
     "pack": "electron-packager . fast-karaok --platform=win32 --arch=x64 --out=dist --overwrite"
   },
   "author": "chenlx",
@@ -12,5 +13,8 @@
   "devDependencies": {
     "electron": "^26.0.0",
     "electron-packager": "^17.1.1"
+  },
+  "dependencies": {
+    "cnpm": "^9.4.0"
   }
 }
